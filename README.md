@@ -23,6 +23,3 @@ An interactive Christmas greeting card with a beautiful animated envelope, swipe
 - **Backend:** Vercel Serverless Function
 - **Email:** [Resend](https://resend.com)
 
----
-
-## Project Structure
