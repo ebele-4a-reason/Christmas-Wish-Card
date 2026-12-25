@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Merry Christmas from Ebele</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #1a0505 0%, #4a0e0e 45%, #1a0505 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 20%, #ffd700, transparent),
+        radial-gradient(2px 2px at 30% 60%, #ffec8b, transparent),
+        radial-gradient(1.5px 1.5px at 70% 30%, #ffd700, transparent),
+        radial-gradient(2px 2px at 85% 75%, #ffec8b, transparent),
+        radial-gradient(1.5px 1.5px at 50% 90%, #ffd700, transparent);
+      background-size: 280px 280px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 6vw, 2.3rem);
+      color: #ffd700;
+      text-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-bottom: 28px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 20px;
+      perspective: 1200px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background: linear-gradient(145deg, #c41e3a, #7a0018);
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(255,215,0,0.2);
+      overflow: visible;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope.open {
+      transform: translateY(-15px);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      background: linear-gradient(160deg, #e63946, #c41e3a);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(-180deg);
+      pointer-events: none;
+    }
+
+    .ribbon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      cursor: pointer;
+      transition: all 0.55s ease;
+    }
+
+    .ribbon.hidden {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.2) rotate(20deg);
+      pointer-events: none;
+    }
+
+    .bow {
+      position: relative;
+      width: 86px;
+      height: 54px;
+    }
+
+    .bow::before,
+    .bow::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      width: 42px;
+      height: 38px;
+      background: linear-gradient(145deg, #ffec8b, #ffd700);
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .bow::before { left: 0; transform: rotate(-28deg); }
+    .bow::after  { right: 0; transform: rotate(28deg); }
+
+    .bow-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      background: #fff3b0;
+      border-radius: 50%;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+      z-index: 2;
+    }
+
+    .ribbon-tail {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 48px;
+      background: linear-gradient(#ffd700, #e6b800);
+      clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+    }
+
+    .click-hint {
+      margin-top: 16px;
+      font-size: 0.92rem;
+      color: #ffd700;
+      animation: pulse 1.7s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .card {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      width: 92%;
+      background: linear-gradient(165deg, #fffdf8, #fff8ee);
+      color: #2c1a1a;
+      border-radius: 14px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+      border: 3px solid #ffd700;
+      opacity: 0;
+      transform: translateX(-50%) translateY(50px) scale(0.88);
+      pointer-events: none;
+      transition: all 0.75s cubic-bezier(0.34, 1.4, 0.64, 1);
+      z-index: 6;
+      overflow: hidden;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-8px) scale(1);
+      pointer-events: auto;
+    }
+
+    .card-header {
+      font-size: 1.35rem;
+      color: #c41e3a;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .messages-wrapper {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .message {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 0 6px;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.45s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .message.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .message.prev {
+      transform: translateX(-40px);
+      opacity: 0;
+    }
+
+    .from-line {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: #8b0000;
+      font-weight: 600;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #c41e3a;
+      background: #fff;
+      color: #c41e3a;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s;
+    }
+
+    .nav-btn:hover {
+      background: #c41e3a;
+      color: white;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ccc;
+      transition: background 0.3s;
+    }
+
+    .dot.active {
+      background: #c41e3a;
+    }
+
+    .email-section {
+      margin-top: 36px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,215,0,0.22);
+      border-radius: 16px;
+      padding: 22px 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .email-section h3 {
+      color: #ffd700;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      margin-bottom: 5px;
+      opacity: 0.9;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,215,0,0.3);
+      background: rgba(0,0,0,0.28);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #ffd700;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .btn {
+      margin-top: 6px;
+      padding: 13px 30px;
+      background: linear-gradient(135deg, #c41e3a, #e63946);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(196,30,58,0.4);
+      transition: all 0.25s;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(196,30,58,0.55);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    #formStatus {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      min-height: 24px;
+    }
+
+    footer {
+      margin-top: 45px;
+      padding-bottom: 20px;
+      font-size: 0.86rem;
+      opacity: 0.75;
+    }
+
+    footer span {
+      color: #ffd700;
+      font-weight: 600;
+    }
+
+    @media (max-width: 420px) {
+      .envelope { height: 210px; }
+      .messages-wrapper { height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Merry Christmas 🎄</h1>
+    <p class="subtitle">A special wish from Ebele</p>
+
+    <div class="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+
+        <div class="ribbon" id="ribbon" onclick="openEnvelope()">
+          <div class="bow">
+            <div class="bow-center"></div>
+          </div>
+          <div class="ribbon-tail"></div>
+        </div>
+
+        <div class="card" id="card">
+          <div class="card-header">Merry Christmas!</div>
+
+          <div class="messages-wrapper" id="messages">
+            <div class="message active">
+              <p>To my dear <strong>friends</strong> — thank you for the laughter, support, and memories. May this Christmas fill your heart with joy and peace.</p>
+              <div class="from-line">With love, Ebele</div>
+            </div>
+
+            <div class="message">
+              <p>To my wonderful <strong>family</strong> — you are my greatest blessing. Wishing you a Christmas full of love, warmth, and beautiful moments together.</p>
+              <div class="from-line">Your Ebele ❤️</div>
+            </div>
+
+            <div class="message">
+              <p>To my amazing <strong>course mates</strong> at the University of Benin — we’ve grown together through late nights and challenges. Merry Christmas and success in the new year!</p>
+              <div class="from-line">Ebele Unodinma</div>
+            </div>
+
+            <div class="message">
+              <p>May this festive season bring you happiness, good health, and new opportunities. Thank you for being part of my journey.</p>
+              <div class="from-line">Software Engineering Student<br>University of Benin</div>
+            </div>
+          </div>
+
+          <div class="nav">
+            <button type="button" class="nav-btn" onclick="prevMessage()">‹</button>
+            <div class="dots" id="dots"></div>
+            <button type="button" class="nav-btn" onclick="nextMessage()">›</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="click-hint" id="hint">Tap the golden bow to open 🎁</p>
+    </div>
+
+    <div class="email-section">
+      <h3>Send me a Christmas wish ✉️</h3>
+      <form id="wishForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" required placeholder="Enter your name" />
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" required placeholder="Write your Christmas wish..."></textarea>
+        </div>
+        <button type="submit" class="btn" id="submitBtn">Send Wish</button>
+        <p id="formStatus"></p>
+      </form>
+    </div>
+
+    <footer>
+      Developed by <span>Ebele</span> • Merry Christmas
+    </footer>
+  </div>
+
+  <script>
+    function openEnvelope() {
+      const envelope = document.getElementById('envelope');
+      const ribbon = document.getElementById('ribbon');
+      const card = document.getElementById('card');
+      const hint = document.getElementById('hint');
+
+      ribbon.classList.add('hidden');
+
+      setTimeout(() => {
+        envelope.classList.add('open');
+      }, 280);
+
+      setTimeout(() => {
+        card.classList.add('show');
+        hint.style.display = 'none';
+      }, 750);
+    }
+
+    let current = 0;
+    const messages = document.querySelectorAll('.message');
+    const total = messages.length;
+
+    const dotsContainer = document.getElementById('dots');
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dotsContainer.appendChild(dot);
+    }
+    const dots = document.querySelectorAll('.dot');
+
+    function showMessage(index) {
+      messages.forEach((msg, i) => {
+        msg.classList.remove('active', 'prev');
+        if (i === index) msg.classList.add('active');
+        else if (i < index) msg.classList.add('prev');
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+    }
+
+    function nextMessage() {
+      current = (current + 1) % total;
+      showMessage(current);
+    }
+
+    function prevMessage() {
+      current = (current - 1 + total) % total;
+      showMessage(current);
+    }
+
+    let startX = 0;
+    const messagesWrapper = document.getElementById('messages');
+
+    messagesWrapper.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+    }, { passive: true });
+
+    messagesWrapper.addEventListener('touchend', e => {
+      const endX = e.changedTouches[0].clientX;
+      const diff = startX - endX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) nextMessage();
+        else prevMessage();
+      }
+    }, { passive: true });
+
+    document.getElementById('wishForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('formStatus');
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      status.textContent = '';
+      status.style.color = '';
+
+      try {
+        const res = await fetch('/api/send', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ name, message }),
+        });
+
+        let data = {};
+        try {
+          data = await res.json();
+        } catch {
+          data = {};
+        }
+
+        if (res.ok) {
+          status.style.color = '#4ade80';
+          status.textContent = 'Thank you! Your Christmas wish was sent successfully 🎄';
+          document.getElementById('wishForm').reset();
+        } else {
+          throw new Error(data.error || 'Something went wrong');
+        }
+      } catch (err) {
+        status.style.color = '#f87171';
+        status.textContent = 'Failed to send. Please try again later.';
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Wish';
+      }
+    });
+  </script>
+</body>
+</html>

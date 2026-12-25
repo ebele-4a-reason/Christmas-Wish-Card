@@ -1,0 +1,9 @@
+{
+  "name": "ebele-christmas-card",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "resend": "^6.51.2"
+  }
+}
